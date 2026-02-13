@@ -1,0 +1,26 @@
+# XGBoost Training Pipeline Configuration
+# =========================================
+# Adjust these parameters to customize the pipeline behavior.
+
+# Data loading parameters
+data:
+  where: 'trip_start_timestamp >= "2019-01-01" AND trip_start_timestamp < "2019-02-01"'
+  select: "tips,trip_seconds,trip_miles,pickup_community_area,dropoff_community_area,fare,tolls,extras,trip_total"
+  limit: 10000
+
+# XGBoost training hyperparameters
+training:
+  label_column_index: 0
+  label_column_name: "tips"
+  objective: "reg:squarederror"
+  num_iterations: 200
+
+# Resource limits for compute-intensive tasks
+resources:
+  memory_limit: "1Gi"
+
+# KFP submission settings
+kfp:
+  # Set to your KFP API server endpoint, or null for in-cluster
+  endpoint: null
+  pipeline_name: "xgboost-training-pipeline"
